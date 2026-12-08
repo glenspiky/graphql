@@ -23,6 +23,23 @@ type Query {
   movies:[Movie!]!
   movie(name:String!):Movie
 }
+
+input createUserInput{
+  name: String!
+  username:String!
+  age:Int!
+  nationality: Nationality = KENYA
+}
+
+input UpdateUserInput {
+  id:ID!
+  newUsername:String!
+}
+
+type Mutation{
+  createUser(input:createUserInput!): User
+  updateUserName(input:UpdateUserInput)
+}
 enum Nationality {
   CANADA
   BRAZIL
